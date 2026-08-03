@@ -18,7 +18,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.2.0
       # `build` runs spotlessCheck, Error Prone (compile), SpotBugs/FindSecBugs,
       # the unit/integration tests (with JaCoCo coverage), and the shaded jar.
       - run: ./gradlew build --no-daemon --stacktrace
@@ -45,7 +45,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.2.0
       # GitHub-hosted runners ship Docker, so Testcontainers works out of the box.
       - run: ./gradlew e2eTest --no-daemon --stacktrace
       - name: Upload e2e reports
