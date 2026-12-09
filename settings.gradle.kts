@@ -2,7 +2,7 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         // Plugin dependencies (commons-io, kotlin-stdlib, ...) live on Maven Central;
-        // the Plugin Portal no longer reliably redirects there.
+        // resolve them there directly instead of through the Plugin Portal's redirect.
         mavenCentral()
     }
 }
