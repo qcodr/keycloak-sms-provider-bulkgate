@@ -43,7 +43,7 @@ import org.testcontainers.containers.Network;
 import org.testcontainers.containers.wait.strategy.Wait;
 
 /**
- * End-to-end test of the full login: a real Keycloak 26.6.3 with the provider jar
+ * End-to-end test of the full login: a real Keycloak 26.8.2 with the provider jar
  * deployed, BulkGate mocked by WireMock, driven through the browser login pages
  * with HtmlUnit.
  *
@@ -64,7 +64,7 @@ class SmsOtpLoginE2ETest {
 
     private static final Network NETWORK = Network.newNetwork();
 
-    private static final GenericContainer<?> WIREMOCK = new GenericContainer<>("wiremock/wiremock:3.9.2")
+    private static final GenericContainer<?> WIREMOCK = new GenericContainer<>("wiremock/wiremock:3.13.2")
             .withNetwork(NETWORK)
             .withNetworkAliases("wiremock")
             .withExposedPorts(8080)
@@ -74,7 +74,7 @@ class SmsOtpLoginE2ETest {
                     org.testcontainers.containers.BindMode.READ_ONLY)
             .waitingFor(Wait.forHttp("/__admin/mappings").forStatusCode(200));
 
-    private static final KeycloakContainer KEYCLOAK = new KeycloakContainer("quay.io/keycloak/keycloak:26.6.3")
+    private static final KeycloakContainer KEYCLOAK = new KeycloakContainer("quay.io/keycloak/keycloak:26.8.2")
             .withProviderLibsFrom(List.of(new File(System.getProperty("provider.jar"))))
             .withNetwork(NETWORK)
             .withNetworkAliases("keycloak");

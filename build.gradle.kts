@@ -3,24 +3,24 @@ import net.ltgt.gradle.errorprone.errorprone
 plugins {
     `java-library`
     jacoco
-    id("com.gradleup.shadow") version "9.4.3"
-    id("com.diffplug.spotless") version "8.7.0"
-    id("net.ltgt.errorprone") version "4.1.0"
-    id("com.github.spotbugs") version "6.0.26"
+    id("com.gradleup.shadow") version "9.6.1"
+    id("com.diffplug.spotless") version "8.12.0"
+    id("net.ltgt.errorprone") version "5.2.0"
+    id("com.github.spotbugs") version "6.5.15"
 }
 
-val keycloakVersion: String by project
-val keycloakAdminClientVersion: String by project
-val junitVersion: String by project
-val mockitoVersion: String by project
-val assertjVersion: String by project
-val wiremockVersion: String by project
-val testcontainersVersion: String by project
-val keycloakTestcontainerVersion: String by project
-val htmlunitVersion: String by project
-val jacksonVersion: String by project
-val slf4jVersion: String by project
-val libphonenumberVersion: String by project
+val keycloakVersion = project.property("keycloakVersion") as String
+val keycloakAdminClientVersion = project.property("keycloakAdminClientVersion") as String
+val junitVersion = project.property("junitVersion") as String
+val mockitoVersion = project.property("mockitoVersion") as String
+val assertjVersion = project.property("assertjVersion") as String
+val wiremockVersion = project.property("wiremockVersion") as String
+val testcontainersVersion = project.property("testcontainersVersion") as String
+val keycloakTestcontainerVersion = project.property("keycloakTestcontainerVersion") as String
+val htmlunitVersion = project.property("htmlunitVersion") as String
+val jacksonVersion = project.property("jacksonVersion") as String
+val slf4jVersion = project.property("slf4jVersion") as String
+val libphonenumberVersion = project.property("libphonenumberVersion") as String
 
 java {
     toolchain {
@@ -44,7 +44,7 @@ sourceSets {
     }
 }
 
-val e2eTestImplementation: Configuration by configurations.getting {
+val e2eTestImplementation: Configuration = configurations.getByName("e2eTestImplementation") {
     extendsFrom(configurations.testImplementation.get())
 }
 configurations["e2eTestRuntimeOnly"].extendsFrom(configurations.testRuntimeOnly.get())
@@ -56,7 +56,7 @@ configurations.matching { it.name.startsWith("e2eTest") }.configureEach {
     // Newer Testcontainers is required to talk to recent Docker Engine API versions.
     resolutionStrategy.force(
         "org.testcontainers:testcontainers:$testcontainersVersion",
-        "org.testcontainers:junit-jupiter:$testcontainersVersion")
+        "org.testcontainers:testcontainers-junit-jupiter:$testcontainersVersion")
 }
 
 dependencies {
@@ -94,7 +94,7 @@ dependencies {
 
     // --- E2E (Testcontainers + browser) ------------------------------------
     e2eTestImplementation("org.testcontainers:testcontainers:$testcontainersVersion")
-    e2eTestImplementation("org.testcontainers:junit-jupiter:$testcontainersVersion")
+    e2eTestImplementation("org.testcontainers:testcontainers-junit-jupiter:$testcontainersVersion")
     e2eTestImplementation("com.github.dasniko:testcontainers-keycloak:$keycloakTestcontainerVersion")
     e2eTestImplementation("org.keycloak:keycloak-admin-client:$keycloakAdminClientVersion")
     e2eTestImplementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
@@ -102,7 +102,7 @@ dependencies {
     e2eTestImplementation("org.htmlunit:htmlunit:$htmlunitVersion")
 
     // --- Static analysis ----------------------------------------------------
-    errorprone("com.google.errorprone:error_prone_core:2.50.0")
+    errorprone("com.google.errorprone:error_prone_core:2.53.0")
     spotbugsPlugins("com.h3xstream.findsecbugs:findsecbugs-plugin:1.14.0")
 }
 
@@ -112,7 +112,7 @@ dependencies {
 spotless {
     java {
         target("src/**/*.java")
-        palantirJavaFormat("2.50.0")
+        palantirJavaFormat("2.103.0")
         removeUnusedImports()
         trimTrailingWhitespace()
         endWithNewline()
@@ -166,7 +166,7 @@ tasks.jacocoTestReport {
     }
 }
 
-val e2eTest by tasks.registering(Test::class) {
+tasks.register<Test>("e2eTest") {
     description = "Runs Docker-backed end-to-end tests (Keycloak + mocked BulkGate)."
     group = "verification"
     testClassesDirs = sourceSets["e2eTest"].output.classesDirs
