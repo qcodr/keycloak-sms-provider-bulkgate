@@ -4,12 +4,12 @@
 [![Release](https://img.shields.io/github/v/release/qcodr/keycloak-sms-provider-bulkgate?sort=semver)](https://github.com/qcodr/keycloak-sms-provider-bulkgate/releases)
 [![codecov](https://codecov.io/gh/qcodr/keycloak-sms-provider-bulkgate/branch/main/graph/badge.svg)](https://codecov.io/gh/qcodr/keycloak-sms-provider-bulkgate)
 [![License](https://img.shields.io/github/license/qcodr/keycloak-sms-provider-bulkgate)](LICENSE)
-![Keycloak](https://img.shields.io/badge/Keycloak-26.6.3-4d4d4d?logo=keycloak)
+![Keycloak](https://img.shields.io/badge/Keycloak-26.8.2-4d4d4d?logo=keycloak)
 ![Java](https://img.shields.io/badge/Java-21-ea2d2e?logo=openjdk)
 
 A Keycloak authenticator that sends a one-time code by SMS through
 [BulkGate](https://www.bulkgate.com/) and verifies it. Works with **Keycloak
-26.6.3**.
+26.8.2**.
 
 - **Realm-configurable** — code length, TTL, attempt/resend limits, message
   text, phone-number attribute, country code and all BulkGate credentials are
@@ -168,7 +168,7 @@ runtime.
 
 ## Installation
 
-Requirements: Keycloak **26.6.3** and Java 21+ on the server.
+Requirements: Keycloak **26.8.2** and Java 21+ on the server.
 
 1. **Get the provider jar** — download the prebuilt fat jar from the
    [Releases](https://github.com/qcodr/keycloak-sms-provider-bulkgate/releases)
@@ -234,7 +234,7 @@ After deploying, set the plugin up in a realm:
 
 - **Unit / integration** — the pure OTP/phone/config logic plus the BulkGate
   gateway against an in-process WireMock.
-- **E2E** — spins up Keycloak 26.6.3 with the provider deployed and a WireMock
+- **E2E** — spins up Keycloak 26.8.2 with the provider deployed and a WireMock
   standing in for BulkGate (Testcontainers), configures a realm via the admin
   client, then drives the real login pages with HtmlUnit: it logs in with
   password, reads the OTP that was "sent" to WireMock, submits it, and asserts

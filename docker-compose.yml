@@ -1,4 +1,4 @@
-# Local demo stack: Keycloak 26.6.3 with the BulkGate SMS OTP provider, and a
+# Local demo stack: Keycloak 26.8.2 with the BulkGate SMS OTP provider, and a
 # WireMock standing in for the BulkGate Advanced Transactional API.
 #
 # Usage:
@@ -10,7 +10,7 @@
 #   curl -s localhost:8081/__admin/requests | jq -r '.requests[0].request.body'
 services:
   wiremock:
-    image: wiremock/wiremock:3.9.2
+    image: wiremock/wiremock:3.13.2
     command: ["--verbose"]
     ports:
       # Override if 8081 is taken:  WIREMOCK_HOST_PORT=8091 docker compose up
@@ -21,7 +21,7 @@ services:
       - bulkgate
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.6.3
+    image: quay.io/keycloak/keycloak:26.8.2
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin

@@ -224,8 +224,8 @@ public class SmsOtpAuthenticator implements Authenticator {
                 context.success();
             }
             case INVALID -> onInvalidCode(context, config, authSession, challenge);
-            case EXPIRED -> failure(
-                    context, AuthenticationFlowError.EXPIRED_CODE, MSG_CODE_EXPIRED, Response.Status.BAD_REQUEST);
+            case EXPIRED ->
+                failure(context, AuthenticationFlowError.EXPIRED_CODE, MSG_CODE_EXPIRED, Response.Status.BAD_REQUEST);
             case TOO_MANY_ATTEMPTS -> {
                 context.getEvent().user(context.getUser()).error(Errors.INVALID_USER_CREDENTIALS);
                 failure(
@@ -234,11 +234,12 @@ public class SmsOtpAuthenticator implements Authenticator {
                         MSG_TOO_MANY,
                         Response.Status.BAD_REQUEST);
             }
-            case NO_CHALLENGE -> failure(
-                    context,
-                    AuthenticationFlowError.INTERNAL_ERROR,
-                    MSG_INTERNAL,
-                    Response.Status.INTERNAL_SERVER_ERROR);
+            case NO_CHALLENGE ->
+                failure(
+                        context,
+                        AuthenticationFlowError.INTERNAL_ERROR,
+                        MSG_INTERNAL,
+                        Response.Status.INTERNAL_SERVER_ERROR);
         }
     }
 
@@ -308,15 +309,15 @@ public class SmsOtpAuthenticator implements Authenticator {
                 ResendPolicy.evaluate(challenge, config.maxResends(), config.resendCooldown(), clock.instant());
         switch (decision) {
             case ALLOWED ->
-            // Carry the spent attempts forward so a resend cannot reset the
-            // guessing budget; the budget is per login session, not per code.
-            issueAndChallenge(
-                    context,
-                    config,
-                    new PhoneNumber(challenge.recipient()),
-                    challenge.resends() + 1,
-                    challenge.attempts(),
-                    MSG_RESENT);
+                // Carry the spent attempts forward so a resend cannot reset the
+                // guessing budget; the budget is per login session, not per code.
+                issueAndChallenge(
+                        context,
+                        config,
+                        new PhoneNumber(challenge.recipient()),
+                        challenge.resends() + 1,
+                        challenge.attempts(),
+                        MSG_RESENT);
             case COOLDOWN -> reChallenge(context, config, MSG_RESEND_COOLDOWN);
             case LIMIT_REACHED -> reChallenge(context, config, MSG_RESEND_LIMIT);
         }
